@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>اعمل بذكاء — توزيع الدرجات بشكل آلي في البوابة التعليمية</title>
+<style>
+  :root { --g:#0f766e; --gd:#0b4f49; --bg:#f4f8f8; --card:#fff; --tx:#1f2d2d; --mut:#5f7070; --bd:#e3e8e8; --warn:#fff7e6; --warnb:#f1d9a6; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#10191a; --card:#172224; --tx:#e6efee; --mut:#9bb0b0; --bd:#27393b; --warn:#2a2415; --warnb:#5c4a1c; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--tx); font-family:Tahoma,Arial,sans-serif; line-height:1.9; }
+  main { max-width:660px; margin:0 auto; padding:24px 16px 40px; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  .sub { color:var(--mut); margin:0 0 18px; font-size:14px; }
+  .card { background:var(--card); border:1px solid var(--bd); border-radius:16px; padding:16px 18px; margin-bottom:14px; }
+  .privacy { background:#e8f5f3; border-color:#b9ded9; }
+  @media (prefers-color-scheme: dark) { .privacy { background:#13302d; border-color:#245650; } }
+  .privacy h2 { font-size:15px; margin:0 0 4px; color:var(--g); }
+  .privacy p { margin:0; font-size:14px; }
+  .step { display:flex; gap:12px; align-items:flex-start; }
+  .num { flex:none; width:28px; height:28px; border-radius:50%; background:var(--g); color:#fff; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:2px; }
+  .step h2 { font-size:16px; margin:0 0 4px; }
+  .step p { margin:0; font-size:14px; color:var(--mut); }
+  .step > div:last-child { flex:1; min-width:0; }
+  .install { display:flex; flex-direction:column; align-items:center; padding:14px 0 4px; gap:6px; }
+  .btn { display:inline-block; background:#16a34a; color:#fff; text-decoration:none; padding:12px 34px; border-radius:999px; font-size:17px; font-weight:bold; }
+  .btn.off { background:#9aa8a8; pointer-events:none; }
+  .state { font-size:12px; color:var(--mut); }
+  .warn { background:var(--warn); border:1px solid var(--warnb); border-radius:12px; padding:10px 14px; font-size:14px; margin-bottom:14px; display:none; }
+  .xl { margin:10px 0 6px; border:1px solid #c9d3d3; border-radius:8px; overflow:hidden; background:#fff; color:#222; font-size:13px; direction:rtl; }
+  .xl table { border-collapse:collapse; width:100%; }
+  .xl th { background:#f0f2f2; font-weight:normal; color:#666; border:1px solid #d9dede; padding:2px 6px; font-size:11px; }
+  .xl td { border:1px solid #e1e5e5; padding:3px 10px; }
+  .xl td.rn { background:#f0f2f2; color:#666; text-align:center; width:28px; font-size:11px; }
+  .xl tr.sel td:not(.rn) { background:#d7ebe8; }
+  .xl tr.sel td.c1 { border-right:2px solid #107c41; }
+  .xl tr.sel td.c2 { border-left:2px solid #107c41; }
+  .xl tr.top td:not(.rn) { border-top:2px solid #107c41; }
+  .xl tr.bot td:not(.rn) { border-bottom:2px solid #107c41; }
+  .flow { text-align:center; color:var(--g); font-size:13px; margin:4px 0; }
+  .box { border:1.5px dashed #9fc9c4; background:#f6fbfa; border-radius:10px; padding:8px 12px; font-size:13px; color:#1f2d2d; line-height:1.9; white-space:pre; overflow-x:auto; direction:rtl; }
+  .bm { display:inline-flex; align-items:center; background:var(--g); color:#fff; text-decoration:none; padding:12px 28px; border-radius:999px; font-size:17px; font-weight:bold; cursor:grab; }
+  .hint { text-align:center; font-size:12px; color:var(--mut); margin:4px 0 0; }
+  kbd { background:var(--bg); border:1px solid var(--bd); border-radius:6px; padding:0 6px; font-size:12px; }
+  .method { font-size:17px; margin:22px 0 10px; color:var(--g); }
+  .method small { font-size:12px; color:var(--mut); font-weight:normal; margin-inline-start:6px; }
+  .copy { font-family:inherit; font-size:14px; background:var(--g); color:#fff; border:0; border-radius:10px; padding:7px 16px; cursor:pointer; margin-top:8px; }
+  .fake { font-size:12px; color:var(--mut); margin:6px 0 0; }
+  .notes h2 { font-size:15px; margin:0 0 6px; }
+  .notes ul { margin:0; padding-inline-start:20px; font-size:14px; color:var(--mut); }
+  .notes b { color:var(--tx); }
+  footer { text-align:center; color:var(--mut); font-size:13px; margin-top:24px; line-height:1.8; }
+  footer b { color:var(--gd); font-size:15px; display:block; }
+  @media (prefers-color-scheme: dark) { footer b { color:#7fd1c8; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>اعمل بذكاء — توزيع الدرجات بشكل آلي في البوابة التعليمية</h1>
+  <p class="sub">توزّع الدرجات على الطلاب بالأسماء في صفحة إدخال الدرجات. ثبّت الإضافة مرة واحدة على فايرفوكس ثم استخدمها متى شئت.</p>
+
+  <div class="card privacy">
+    <h2>🔒 خصوصيتك أولاً</h2>
+    <p>هذه الإضافة لا تقوم بإرسال أو حفظ البيانات لأي طرف آخر أو موقع خارج البوابة التعليمية. تعمل على صفحة الدرجات فقط وتمسح البيانات بمجرد الخروج من الصفحة.</p>
+  </div>
+
+  <div class="warn" id="notff">⚠️ إضافة فايرفوكس تعمل على متصفح <b>فايرفوكس</b> فقط. افتح فايرفوكس والصق هذا الرابط في شريط العنوان:<br><button class="copy" id="copy" type="button">انسخ الرابط</button></div>
+
+    <h2 class="method">ثبّت الإضافة مرة واحدة</h2>
+  <div class="card">
+    <div class="step"><div class="num">↓</div><div>
+      <h2>إضافة فايرفوكس</h2>
+      <p>تثبيت مرة واحدة، وتتابع التوزيع تلقائياً بعد تغيير العرض إلى 50. اضغط الزر ثم وافق على «إضافة».</p>
+      <div class="install">
+        <a class="btn off" id="inst" href="marks-smart.xpi">ثبّت الإضافة</a>
+        <span class="state" id="state">جارٍ التحقق…</span>
+      </div>
+    </div></div>
+  </div>
+
+
+  <h2 class="method">طريقة الاستخدام</h2>
+  <div class="card">
+    <div class="step"><div class="num">١</div><div>
+      <h2>انسخ الأسماء والدرجات من الإكسل</h2>
+      <p>حدّد عمود الاسم وعمود الدرجة معاً ثم انسخهما (Ctrl + C).</p>
+      <div class="xl">
+        <table>
+          <tr><th></th><th>A</th><th>B</th></tr>
+          <tr class="sel top"><td class="rn">1</td><td class="c1">سعيد ناصر حمد الراشدي</td><td class="c2">45</td></tr>
+          <tr class="sel"><td class="rn">2</td><td class="c1">خالد سالم علي البطاشي</td><td class="c2">38.5</td></tr>
+          <tr class="sel bot"><td class="rn">3</td><td class="c1">أحمد محمد يوسف الهنائي</td><td class="c2">50</td></tr>
+        </table>
+      </div>
+      <div class="flow">▼ الصقها (Ctrl + V) في مربع «اعمل بذكاء» ▼</div>
+      <div class="box">سعيد ناصر حمد الراشدي	45
+خالد سالم علي البطاشي	38.5
+أحمد محمد يوسف الهنائي	50</div>
+      <p class="fake">الأسماء في الصورة وهمية لأغراض الشرح فقط.</p>
+    </div></div>
+  </div>
+
+  <div class="card">
+    <div class="step"><div class="num">٢</div><div>
+      <h2>وزّع الدرجات</h2>
+      <p>بعد تثبيت الإضافة، افتح صفحة إدخال الدرجات، اختر الصف والمادة والشعبة والاختبار واضغط «عرض»، ثم اضغط الدائرة <b>«اعمل بذكاء»</b>، الصق القائمة (أو أرفق ملف إكسل) واضغط «توزيع». راجع التقرير ثم احفظ الدرجات بنفسك.</p>
+    </div></div>
+  </div>
+
+  <div class="card">
+    <div class="step"><div class="num">٣</div><div>
+      <h2>أو أرفق ملف إكسل</h2>
+      <p>اضغط «إرفاق ملف إكسل» في المربع واختر ملف الدرجات (xlsx أو csv). ستسألك الأداة عن عمود الأسماء وعمود الدرجات، ثم تطابق الأسماء وتقترح عليك الأقرب عند عدم التطابق.</p>
+    </div></div>
+  </div>
+
+  <div class="card notes">
+    <h2>ملاحظات مهمة</h2>
+    <ul>
+      <li>الأداة <b>تعبّئ الدرجات فقط ولا تحفظها</b>؛ الحفظ يتم بيدك من البوابة.</li>
+      <li>أداة مستقلة <b>غير تابعة لوزارة التربية والتعليم</b>.</li>
+      <li>الإضافة تعمل على متصفح <b>فايرفوكس</b> فقط.</li>
+    </ul>
+  </div>
+
+  <footer>برمجة وتطوير<b>محمد سالم البوسعيدي</b>أخصائي أنظمة مدرسية<span style="display:block;margin-top:10px;font-size:12px;line-height:1.7;opacity:.75;font-weight:400">جميع الحقوق محفوظة © 2026 محمد سالم البوسعيدي. الأداة مجانية للاستخدام التعليمي، ويُمنع نسخ الكود أو تعديله أو إعادة نشره أو تضمينه في أداة أخرى دون إذن كتابي.</span></footer>
+</main>
+<script>
+(function () {
+  var isFF = /Firefox\//.test(navigator.userAgent);
+  if (!isFF) document.getElementById('notff').style.display = 'block';
+  var cp = document.getElementById('copy');
+  cp.onclick = function () {
+    var url = location.href.split('#')[0];
+    function done() { cp.textContent = 'تم النسخ ✓'; setTimeout(function () { cp.textContent = 'انسخ الرابط'; }, 2500); }
+    function fallback() { var t = document.createElement('textarea'); t.value = url; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) { prompt('انسخ الرابط:', url); } t.remove(); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fallback); else fallback();
+  };
+  var btn = document.getElementById('inst'), st = document.getElementById('state');
+  fetch('marks-smart.xpi', { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+    var ct = r.headers.get('content-type') || '';
+    if (r.ok && ct.indexOf('html') < 0) {
+      st.textContent = isFF ? 'جاهزة للتثبيت' : 'متاحة في فايرفوكس فقط';
+      if (isFF) btn.classList.remove('off');
+    } else { st.textContent = 'قيد التجهيز — ستتوفر قريباً'; }
+  }).catch(function () { st.textContent = 'قيد التجهيز — ستتوفر قريباً'; });
+})();
+</script>
+</body>
+</html>
